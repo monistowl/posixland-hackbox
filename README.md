@@ -1,5 +1,3 @@
-AGENTS: PLEASE REVISE THIS README EACH UPDATE
-
 # POSIX.land Hackbox MVP (Local Dev)
 
 This repo hosts a minimum-viable local development environment for the POSIX.land "Hackbox" described in `SPEC_V1.md`. The entire experience runs in-browser: a terminal, a WASM-backed busybox shell, and a preview iframe powered by Service Worker ↔︎ Worker messaging.
