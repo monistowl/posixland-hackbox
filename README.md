@@ -32,6 +32,16 @@ The Service Worker must control the page before `/preview/*` works. `registerSW(
 
 `toolchain.ts` implements the shared filesystem, shell commands, CGI responders, and HTTP routing. The Worker loads it with `@assemblyscript/loader`, calls exported functions, and decodes results via `__getString`.
 
+## Emscripten build experiments
+
+An initial Docker-driven pipeline is available for testing native toolchains under Emscripten. It currently compiles a tiny C sample (`scripts/emscripten/demo.c`) into `public/wasm/demo.wasm` so we can verify the toolchain image, flags, and filesystem layout from our local environment.
+
+```bash
+npm run build:emscripten
+```
+
+The script requires Docker and pulls `emscripten/emsdk:3.1.65` by default. Set `EMSDK_IMAGE` to try a different tag. Future busybox/darkhttpd builds can replace the demo program while reusing the same invocation.
+
 ## Busybox commands (executed inside WASM)
 
 | Command | Description |

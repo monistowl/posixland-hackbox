@@ -8,7 +8,8 @@
     "build": "npm run build:wasm && vite build",
     "preview": "vite preview",
     "build:wasm": "npm run build:toolchain",
-    "build:toolchain": "asc assembly/toolchain.ts --outFile=public/wasm/toolchain.wasm --optimizeLevel 3 --shrinkLevel 1 --noAssert --runtime stub"
+    "build:toolchain": "asc assembly/toolchain.ts --outFile=public/wasm/toolchain.wasm --optimizeLevel 3 --shrinkLevel 1 --noAssert --runtime stub",
+    "build:emscripten": "node scripts/build-emscripten.mjs"
   },
   "dependencies": {
     "@assemblyscript/loader": "^0.28.9",
