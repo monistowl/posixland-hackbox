@@ -1,0 +1,24 @@
+{
+  "name": "posixland-hackbox-mvp",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npm run build:wasm && vite --open",
+    "build": "npm run build:wasm && vite build",
+    "preview": "vite preview",
+    "build:wasm": "npm run build:toolchain",
+    "build:toolchain": "asc assembly/toolchain.ts --outFile=public/wasm/toolchain.wasm --optimizeLevel 3 --shrinkLevel 1 --noAssert --runtime stub"
+  },
+  "dependencies": {
+    "@assemblyscript/loader": "^0.28.9",
+    "jszip": "^3.10.1",
+    "xterm": "^5.3.0",
+    "xterm-addon-fit": "^0.8.0"
+  },
+  "devDependencies": {
+    "assemblyscript": "^0.28.9",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.0"
+  }
+}
